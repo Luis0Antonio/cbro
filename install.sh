@@ -111,6 +111,24 @@ unlink_ours() {
   fi
 }
 
+unlink_skill() {
+  local name="$1" home
+  while IFS= read -r home; do
+    unlink_ours "$agents_dir/skills/$name" "$home/skills/$name"
+  done < <(agent_homes all)
+  unlink_ours "$repo/skills/$name" "$agents_dir/skills/$name"
+}
+
+gone_skill_names() {
+  local path name
+  for path in "$agents_dir"/skills/*; do
+    name="$(basename "$path")"
+    if [ "$(readlink "$path")" = "$repo/skills/$name" ] && ! [ -f "$path/SKILL.md" ]; then
+      echo "$name"
+    fi
+  done
+}
+
 install() {
   [ -f "$core" ] || fail "missing $core"
   mkdir -p "$agents_dir/skills"
@@ -125,6 +143,9 @@ install() {
   done
 
   local name home
+  while IFS= read -r name; do
+    unlink_skill "$name"
+  done < <(gone_skill_names)
   for name in $(skill_names); do
     link "$repo/skills/$name" "$agents_dir/skills/$name"
     while IFS= read -r home; do
@@ -168,6 +189,10 @@ check() {
       fi
     done < <(agent_homes)
   done
+  while IFS= read -r name; do
+    echo "stale link: $agents_dir/skills/$name"
+    bad=1
+  done < <(gone_skill_names)
   if ! [ -f "$agents_file" ] || ! wanted_agents_file | cmp -s - "$agents_file"; then
     echo "out of date: the cbro block in $agents_file"
     bad=1
@@ -184,13 +209,13 @@ check() {
 }
 
 uninstall() {
-  local name home
-  for name in $(skill_names); do
-    while IFS= read -r home; do
-      unlink_ours "$agents_dir/skills/$name" "$home/skills/$name"
-    done < <(agent_homes all)
-    unlink_ours "$repo/skills/$name" "$agents_dir/skills/$name"
-  done
+  local name
+  while IFS= read -r name; do
+    unlink_skill "$name"
+  done < <(
+    skill_names
+    gone_skill_names
+  )
   if [ -f "$agents_file" ] && grep -q "^$start_mark" "$agents_file"; then
     local rest
     rest="$(without_block "$agents_file")"

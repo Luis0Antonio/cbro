@@ -17,6 +17,13 @@ bad() {
 bytes() { wc -c <"$1" | tr -d ' '; }
 gone() { ! [ -e "$1" ] && ! [ -L "$1" ]; } # a link to a deleted folder is not gone
 header() { awk 'NR == 1 && $0 == "---" { on = 1; next } on && $0 == "---" { exit } on' "$1"; }
+has_every_skill() {
+  local dir
+  for dir in skills/*/; do
+    [ -f "$1/$(basename "$dir")/SKILL.md" ] || return 1
+  done
+}
+has_no_link() { [ -z "$(find "$@" -type l 2>/dev/null)" ]; }
 
 # Sizes. The core file is read in every session, so it has the tightest limit.
 n="$(bytes core.md)"
@@ -57,6 +64,14 @@ for dir in skills/*/; do
   fi
 done
 
+while read -r name; do
+  if [ -f "skills/$name/SKILL.md" ]; then
+    ok "core.md names the skill $name, and skills/$name exists"
+  else
+    bad "core.md names the skill $name, and skills/$name does not exist"
+  fi
+done < <(grep -oiE 'the [^a-z ][^ ]*[^a-z ] skill' core.md | awk '{ print substr($2, 2, length($2) - 2) }' | sort -u)
+
 # The installer, in a throwaway home folder.
 home="$(mktemp -d)"
 trap 'rm -rf "$home"' EXIT
@@ -83,27 +98,27 @@ else
   bad "install must keep the user's text and add the core rules"
 fi
 
-if [ -f "$home/.claude/skills/cbro/SKILL.md" ] && [ -f "$home/.codex/skills/cbro/SKILL.md" ] &&
+if has_every_skill "$home/.claude/skills" && has_every_skill "$home/.codex/skills" &&
   [ "$home/.claude/CLAUDE.md" -ef "$home/.agents/AGENTS.md" ] &&
   [ "$home/.codex/AGENTS.md" -ef "$home/.agents/AGENTS.md" ]; then
-  ok "Claude Code and Codex both reach the skill and the core rules"
+  ok "Claude Code and Codex both reach every skill and the core rules"
 else
-  bad "Claude Code and Codex must both reach the skill and the core rules"
+  bad "Claude Code and Codex must both reach every skill and the core rules"
 fi
 
-if [ -f "$home/.claude-second/skills/cbro/SKILL.md" ] &&
-  [ -f "$home/.claude-data backup/skills/cbro/SKILL.md" ] && gone "$home/.claude-data/skills"; then
-  ok "every Claude Code account folder reaches the skill, and a folder without .claude.json is left alone"
+if has_every_skill "$home/.claude-second/skills" &&
+  has_every_skill "$home/.claude-data backup/skills" && gone "$home/.claude-data/skills"; then
+  ok "every Claude Code account folder reaches every skill, and a folder without .claude.json is left alone"
 else
-  bad "every Claude Code account folder must reach the skill, and a folder without .claude.json must be left alone"
+  bad "every Claude Code account folder must reach every skill, and a folder without .claude.json must be left alone"
 fi
 
 # pi reads ~/.agents/skills itself. A second copy in its own folder would be a name clash.
 if [ "$home/.pi/agent/AGENTS.md" -ef "$home/.agents/AGENTS.md" ] &&
-  [ -f "$home/.agents/skills/cbro/SKILL.md" ] && ! [ -e "$home/.pi/agent/skills/cbro" ]; then
-  ok "pi reaches the core rules, and the skill only through the shared folder"
+  has_every_skill "$home/.agents/skills" && [ -z "$(ls -A "$home/.pi/agent/skills")" ]; then
+  ok "pi reaches the core rules, and every skill only through the shared folder"
 else
-  bad "pi must reach the core rules, and the skill only through the shared folder"
+  bad "pi must reach the core rules, and every skill only through the shared folder"
 fi
 
 cp "$home/.agents/AGENTS.md" "$home/first"
@@ -129,14 +144,35 @@ else
 fi
 HOME="$home" ./install.sh >/dev/null
 
+link_a_skill_that_left() {
+  local folder
+  ln -s "$PWD/skills/left" "$home/.agents/skills/left"
+  for folder in .claude .codex .claude-second; do
+    ln -s "$home/.agents/skills/left" "$home/$folder/skills/left"
+  done
+}
+link_a_skill_that_left
+if HOME="$home" ./install.sh check >/dev/null 2>&1; then
+  bad "check must fail when a skill that left the repo is still linked"
+else
+  ok "check fails when a skill that left the repo is still linked"
+fi
+if HOME="$home" ./install.sh >/dev/null && HOME="$home" ./install.sh check >/dev/null &&
+  [ -z "$(find "$home" -name left)" ]; then
+  ok "install removes the links of a skill that left the repo"
+else
+  bad "install must remove the links of a skill that left the repo"
+fi
+link_a_skill_that_left
+
 # Uninstall must find the link even in a folder that has lost its .claude.json.
 rm "$home/.claude-second/.claude.json"
 if HOME="$home" ./install.sh uninstall >/dev/null && cmp -s "$home/original" "$home/.agents/AGENTS.md" &&
-  gone "$home/.agents/skills/cbro" && gone "$home/.claude/skills/cbro" &&
-  gone "$home/.claude-second/skills/cbro" && gone "$home/.claude-data backup/skills/cbro"; then
-  ok "uninstall restores the user's file and removes the links"
+  has_no_link "$home/.agents/skills" "$home/.claude/skills" "$home/.codex/skills" \
+    "$home/.claude-second/skills" "$home/.claude-data backup/skills"; then
+  ok "uninstall restores the user's file and removes every skill link, also of a skill that left the repo"
 else
-  bad "uninstall must restore the user's file and remove the links"
+  bad "uninstall must restore the user's file and remove every skill link, also of a skill that left the repo"
 fi
 
 mkdir -p "$home/.agents/skills/cbro"
