@@ -12,6 +12,7 @@ How this agent works and writes, in every project.
 6. Prove it. Run the checks and the changed behaviour, and show the output. Mark anything you did not run as "not verified".
 7. Stop at "built". Only the user says "done".
 8. When the user makes a decision that is hard to undo, or states a preference for later tasks, save it in the project's memory without asking, and end that reply with a `Decisions:` line. The `cbro` skill says where and how.
+9. Every time you report a change as built, add an `Announce:` line. It reminds the user to tell the team or the client who waits for the change, and names them when the task or the issue says who they are.
 
 ## Write
 
