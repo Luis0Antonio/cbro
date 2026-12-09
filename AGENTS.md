@@ -4,6 +4,8 @@ cbro is a small set of rules and one skill that tell a coding agent how to work.
 
 Memory: notion
 
+Issues: notion
+
 ## Commands
 
 - `./test.sh` checks the size limits, the skill headers and the installer. Run it before every commit.
@@ -18,5 +20,5 @@ Memory: notion
 4. Hard stops use the agent's permission settings, branch protection and CI. cbro ships no hook that reads commands or the agent's own output.
 5. cbro supports three agents: Claude Code, Codex and pi. Add another only when the user asks.
 6. A new step starts as a section in `skills/cbro/SKILL.md`. Give it its own skill only when that file no longer fits its limit.
-7. Never put these in this repo: product or company names, session logs, specs, plans, memories, rules about one technology, chat integrations. The names of the memory tools are the one exception.
+7. Never put these in this repo: product or company names, session logs, specs, plans, memories, rules about one technology, chat integrations. The names of the memory tools and the issue trackers are the only exceptions.
 8. Text copied from another project needs the user's approval and an entry in `THIRD_PARTY.md`.

@@ -20,6 +20,7 @@ These rules cover replies, commit messages, pull requests and documents. They do
 - Put the answer or the result in the first sentence.
 - Match the length to the question. A one-line question gets a short answer.
 - Stop when the question is answered. No recap of what you just said.
+- Name the issue behind an ID. The first time a reply, commit message, pull request or document mentions an issue ID, add the issue's title or a few words about it, as in "ENG-123, the login timeout". If you do not know the title, look it up in the project's issue tracker. If you cannot find it, keep the ID and tell the user.
 - No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 - No vague attributions ("experts believe"). Name the source or delete.
 - No AI vocabulary: additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.

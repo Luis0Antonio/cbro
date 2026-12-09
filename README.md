@@ -44,6 +44,7 @@ cbro holds only the way of working. Everything else has a home outside this repo
 |---|---|
 | The stack and the commands of a product | That product's `AGENTS.md` |
 | Decisions and your preferences | The memory tool that the product's `AGENTS.md` names in its `Memory:` line: Notion, files in the repo or an Obsidian vault |
+| Issues | The issue tracker that the product's `AGENTS.md` names in its `Issues:` line: Linear, Notion or none |
 | Skills for a technology | `~/.agents/skills`, installed after you approve them |
 
 ## Credits

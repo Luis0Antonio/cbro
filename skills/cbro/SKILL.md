@@ -23,6 +23,7 @@ When two sizes fit, take the smaller one. A change to stored data, access, money
 
 - Read the project's `AGENTS.md` or `CLAUDE.md` for the stack and the commands that run and test it. If a command is missing, look for it in the package file, the Makefile and the CI config. If it is still missing, ask once and offer to write the answer into the project's `AGENTS.md`.
 - Find the project's memory tool, as step 9 says. If none is set, ask for it now. Read the past decisions that touch this task there.
+- Find the project's issue tracker. The project's `AGENTS.md` names it in a line that starts with `Issues:`. If that line is missing, ask once with the question tool and write the answer into that file. The options are `linear`, `notion` and `none`. Put first the one the user's own instructions name for this project. If the task names an issue, read it in the issue tracker before you plan.
 - If the task uses a technology you have no installed skill for, and a skill would change how you do the work, follow "Propose a skill" below.
 
 ## 3. Ask

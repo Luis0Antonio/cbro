@@ -6,7 +6,7 @@ The rules in the "Write" section of `core.md`, from "No trailing -ing phrases" t
 
 - Source: https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md
 - Commit read: `a19705b`, 4 December 2026
-- Changes: the header, the introduction and the rule numbers are removed. The word "harness" is removed from the list of abstract metaphor nouns. The first three rules of the section are cbro's own.
+- Changes: the header, the introduction and the rule numbers are removed. The word "harness" is removed from the list of abstract metaphor nouns. The first four rules of the section are cbro's own.
 
 pstack is under the MIT License:
 
