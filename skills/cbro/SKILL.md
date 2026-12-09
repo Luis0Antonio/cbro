@@ -22,7 +22,7 @@ When two sizes fit, take the smaller one. A change to stored data, access, money
 ## 2. Equip
 
 - Read the project's `AGENTS.md` or `CLAUDE.md` for the stack and the commands that run and test it. If a command is missing, look for it in the package file, the Makefile and the CI config. If it is still missing, ask once and offer to write the answer into the project's `AGENTS.md`.
-- Read the past decisions that touch this task: the project's `docs/adr/`, the company decisions list if `AGENTS.md` names one, and the user's own memory as their instructions say.
+- Find the project's memory tool, as step 9 says. If none is set, ask for it now. Read the past decisions that touch this task there.
 - If the task uses a technology you have no installed skill for, and a skill would change how you do the work, follow "Propose a skill" below.
 
 ## 3. Ask
@@ -73,8 +73,9 @@ Say "built", never "done". Report in this order:
 3. What is not verified.
 4. Decisions you made alone.
 5. What is left.
+6. A `Decisions:` line. Give each decision of this task one state: `recorded` with the link, `below the bar`, or `not recorded` with the reason. Write `Decisions: none` when there were none. Never leave the line out.
 
-If a decision passed the bar in step 9, offer to record it.
+Save each decision that passes the bar in step 9 before you write the line.
 
 ## 9. Record a decision
 
@@ -84,18 +85,21 @@ Record a decision only if one of these is true:
 - A new teammate would ask why it was done this way.
 - A serious option was rejected.
 - It binds the company: a promise, a price, a date or a legal duty.
+- The user stated a preference or corrected you, and it applies to later tasks.
 
-A person decides. You draft the record and ask with one question. Never record alone.
+You decide what passes, and you save it without asking. The `Decisions:` line shows the user what you saved.
 
-Each kind has one home:
+Each project has one memory tool for code decisions, product decisions and preferences. The project's `AGENTS.md` names it in a line that starts with `Memory:`. If that line is missing, ask once with the question tool, with these options in this order, and write the answer into the project's `AGENTS.md`:
 
-- A code decision goes in the project's `docs/adr/NNNN-short-title.md`, in the same pull request as the change.
-- A product or business decision goes in the company decisions list. The project's `AGENTS.md` names it in a line that starts with `Company decisions:`. If that line is missing, tell the user and do not choose a place yourself.
-- A preference of the user goes in their own memory, as their instructions say.
+- `notion`: the user's memory in Notion, through its connector. This is the default.
+- `local`: one file per record in the repo's `docs/memory/`, committed with the change.
+- `obsidian`: one note per record in a vault folder. Ask for the folder and put it on the line.
+
+If the tool is out of reach from this machine, mark the decision `not recorded` with the reason. Never save it somewhere else instead.
 
 A record holds eight short fields: the decision in one sentence, why, what was rejected, who decided, the date, the product, the status, and a link to the proof.
 
-Never edit or delete a recorded decision. Write a new one and mark the old one "replaced by" with a link. Never record secrets, session logs, task status or how the code works.
+Never edit or delete a recorded decision unless the user tells you to. Write a new one and mark the old one "replaced by" with a link. Never record secrets, session logs, task status or how the code works.
 
 ## Propose a skill
 
@@ -105,7 +109,7 @@ A skill is a set of instructions the agent will obey, and it can ship scripts. R
 2. Download the candidate to a temporary folder at an exact commit. Run nothing from it.
 3. Read every file. Note what it tells the agent to do, and list its scripts, hooks, network calls and any request for credentials.
 4. Ask the user one question that gives the name, the source, the commit, the size, the list from point 3 and your recommendation.
-5. On a yes, copy the folder you read to `~/.agents/skills/<name>`. Write the source, the commit and the date in `~/.agents/skills/<name>/.source`. Link the folder into `~/.claude/skills/<name>` and `~/.codex/skills/<name>`.
+5. On a yes, copy the folder you read to `~/.agents/skills/<name>`. Write the source, the commit and the date in `~/.agents/skills/<name>/.source`. Link the folder into `~/.claude/skills/<name>`, the same place in every other Claude Code account folder, and `~/.codex/skills/<name>`.
 6. An update follows the same points. Never install or update a skill the user has not approved.
 
 A new skill may not load until the next session. Until then, read its `SKILL.md` directly.

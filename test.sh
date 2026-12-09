@@ -15,6 +15,7 @@ bad() {
   failed=1
 }
 bytes() { wc -c <"$1" | tr -d ' '; }
+gone() { ! [ -e "$1" ] && ! [ -L "$1" ]; } # a link to a deleted folder is not gone
 header() { awk 'NR == 1 && $0 == "---" { on = 1; next } on && $0 == "---" { exit } on' "$1"; }
 
 # Sizes. The core file is read in every session, so it has the tightest limit.
@@ -60,6 +61,11 @@ done
 home="$(mktemp -d)"
 trap 'rm -rf "$home"' EXIT
 mkdir -p "$home/.agents" "$home/.claude" "$home/.codex" "$home/.pi/agent/skills"
+# Two more Claude Code account folders, one with a space in its name, and a
+# folder that only has a similar name.
+mkdir -p "$home/.claude-second" "$home/.claude-data backup" "$home/.claude-data"
+: >"$home/.claude-second/.claude.json"
+: >"$home/.claude-data backup/.claude.json"
 printf '# Mine\n\nKeep this line.\n' >"$home/.agents/AGENTS.md"
 cp "$home/.agents/AGENTS.md" "$home/original"
 ln -s "$home/.agents/AGENTS.md" "$home/.claude/CLAUDE.md"
@@ -85,6 +91,13 @@ else
   bad "Claude Code and Codex must both reach the skill and the core rules"
 fi
 
+if [ -f "$home/.claude-second/skills/cbro/SKILL.md" ] &&
+  [ -f "$home/.claude-data backup/skills/cbro/SKILL.md" ] && gone "$home/.claude-data/skills"; then
+  ok "every Claude Code account folder reaches the skill, and a folder without .claude.json is left alone"
+else
+  bad "every Claude Code account folder must reach the skill, and a folder without .claude.json must be left alone"
+fi
+
 # pi reads ~/.agents/skills itself. A second copy in its own folder would be a name clash.
 if [ "$home/.pi/agent/AGENTS.md" -ef "$home/.agents/AGENTS.md" ] &&
   [ -f "$home/.agents/skills/cbro/SKILL.md" ] && ! [ -e "$home/.pi/agent/skills/cbro" ]; then
@@ -108,8 +121,19 @@ else
 fi
 cp "$home/first" "$home/.agents/AGENTS.md"
 
+rm "$home/.claude-second/skills/cbro"
+if HOME="$home" ./install.sh check >/dev/null 2>&1; then
+  bad "check must fail when an account folder has lost its skill link"
+else
+  ok "check fails when an account folder has lost its skill link"
+fi
+HOME="$home" ./install.sh >/dev/null
+
+# Uninstall must find the link even in a folder that has lost its .claude.json.
+rm "$home/.claude-second/.claude.json"
 if HOME="$home" ./install.sh uninstall >/dev/null && cmp -s "$home/original" "$home/.agents/AGENTS.md" &&
-  ! [ -e "$home/.agents/skills/cbro" ] && ! [ -e "$home/.claude/skills/cbro" ]; then
+  gone "$home/.agents/skills/cbro" && gone "$home/.claude/skills/cbro" &&
+  gone "$home/.claude-second/skills/cbro" && gone "$home/.claude-data backup/skills/cbro"; then
   ok "uninstall restores the user's file and removes the links"
 else
   bad "uninstall must restore the user's file and remove the links"

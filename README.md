@@ -31,7 +31,7 @@ To force the skill, type `/cbro` in Claude Code, `$cbro` in Codex or `/skill:cbr
 Install does three things:
 
 1. It writes `core.md` into `~/.agents/AGENTS.md`, between two marker lines. Your own text in that file stays as it is. The previous version is kept in `~/.agents/AGENTS.md.previous`.
-2. It links `skills/cbro` into `~/.agents/skills`, and from there into `~/.claude/skills` and `~/.codex/skills`. pi reads `~/.agents/skills` by itself.
+2. It links `skills/cbro` into `~/.agents/skills`, and from there into `~/.claude/skills` and `~/.codex/skills`. A second Claude Code account folder, such as `~/.claude-work`, gets the same link when it holds a `.claude.json`. pi reads `~/.agents/skills` by itself.
 3. It links each agent's own instructions file to `~/.agents/AGENTS.md` when that link is missing: `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.pi/agent/AGENTS.md`.
 
 The skill is a link, so an edit in this repo is live in the next session. The core rules are a copy, so run `./install.sh` after you change `core.md`.
@@ -43,9 +43,7 @@ cbro holds only the way of working. Everything else has a home outside this repo
 | What | Home |
 |---|---|
 | The stack and the commands of a product | That product's `AGENTS.md` |
-| A code decision | That product's `docs/adr/` |
-| A product or business decision | The company decisions list that the product's `AGENTS.md` names |
-| Your own preferences | Your own memory |
+| Decisions and your preferences | The memory tool that the product's `AGENTS.md` names in its `Memory:` line: Notion, files in the repo or an Obsidian vault |
 | Skills for a technology | `~/.agents/skills`, installed after you approve them |
 
 ## Credits

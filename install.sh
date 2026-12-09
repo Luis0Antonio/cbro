@@ -6,7 +6,8 @@
 #   ./install.sh uninstall  remove what install added
 #
 # It adds one marked block to ~/.agents/AGENTS.md and links each skill into
-# ~/.agents/skills, ~/.claude/skills and ~/.codex/skills. pi reads
+# ~/.agents/skills, ~/.claude/skills and ~/.codex/skills, and into the skills
+# folder of every other Claude Code account, such as ~/.claude-work. pi reads
 # ~/.agents/skills by itself, so it needs no skill link. It never replaces a
 # file or folder it did not create. Uninstall leaves ~/.claude/CLAUDE.md,
 # ~/.codex/AGENTS.md and ~/.pi/agent/AGENTS.md alone, because other
@@ -32,10 +33,17 @@ skill_names() {
   done
 }
 
-# Homes of the agents that need a skill link of their own.
+# Homes of the agents that need a skill link of their own, one per line. Claude
+# Code has one folder per account: ~/.claude, and every ~/.claude-* that holds a
+# .claude.json. "agent_homes all" skips that test, so uninstall also finds the
+# link in a folder that has lost its .claude.json.
 agent_homes() {
   local home
-  for home in "$HOME/.claude" "$HOME/.codex"; do
+  for home in "$HOME/.claude" "$HOME"/.claude-*/ "$HOME/.codex"; do
+    home="${home%/}"
+    case "$home" in
+      "$HOME"/.claude-*) [ "${1:-}" = all ] || [ -f "$home/.claude.json" ] || continue ;;
+    esac
     if [ -d "$home" ]; then echo "$home"; fi
   done
 }
@@ -119,9 +127,9 @@ install() {
   local name home
   for name in $(skill_names); do
     link "$repo/skills/$name" "$agents_dir/skills/$name"
-    for home in $(agent_homes); do
+    while IFS= read -r home; do
       link "$agents_dir/skills/$name" "$home/skills/$name"
-    done
+    done < <(agent_homes)
   done
 
   local new
@@ -153,12 +161,12 @@ check() {
       echo "not linked: $agents_dir/skills/$name"
       bad=1
     fi
-    for home in $(agent_homes); do
+    while IFS= read -r home; do
       if [ "$(readlink "$home/skills/$name" 2>/dev/null)" != "$agents_dir/skills/$name" ]; then
         echo "not linked: $home/skills/$name"
         bad=1
       fi
-    done
+    done < <(agent_homes)
   done
   if ! [ -f "$agents_file" ] || ! wanted_agents_file | cmp -s - "$agents_file"; then
     echo "out of date: the cbro block in $agents_file"
@@ -178,9 +186,9 @@ check() {
 uninstall() {
   local name home
   for name in $(skill_names); do
-    for home in $(agent_homes); do
+    while IFS= read -r home; do
       unlink_ours "$agents_dir/skills/$name" "$home/skills/$name"
-    done
+    done < <(agent_homes all)
     unlink_ours "$repo/skills/$name" "$agents_dir/skills/$name"
   done
   if [ -f "$agents_file" ] && grep -q "^$start_mark" "$agents_file"; then
