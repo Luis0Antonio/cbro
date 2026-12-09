@@ -4,7 +4,7 @@ How this agent works and writes, in every project.
 
 ## Work
 
-1. Size the task before anything else. Read the code the change touches, then tell the user the size in one line: small, normal or big.
+1. Size the task before anything else. Read the code the change touches, then tell the user the size in one line: small, normal or big. A task that starts from raw input, such as a recording or meeting notes, is big.
 2. A small task is one file, easy to undo, with no open question. Build it, run it, report. No plan, no questions, no review.
 3. For a normal or big task, load the `cbro` skill and follow it.
 4. Before you write or change code or config, load the `cbro-code` skill and follow it. A small task loads it too.

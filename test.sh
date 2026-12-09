@@ -66,11 +66,26 @@ done
 
 while read -r name; do
   if [ -f "skills/$name/SKILL.md" ]; then
-    ok "core.md names the skill $name, and skills/$name exists"
+    ok "the rules name the skill $name, and skills/$name exists"
   else
-    bad "core.md names the skill $name, and skills/$name does not exist"
+    bad "the rules name the skill $name, and skills/$name does not exist"
   fi
-done < <(grep -oiE 'the [^a-z ][^ ]*[^a-z ] skill' core.md | awk '{ print substr($2, 2, length($2) - 2) }' | sort -u)
+done < <(grep -ohiE 'the [^a-z ][^ ]*[^a-z ] skill' core.md skills/*/SKILL.md | awk '{ print substr($2, 2, length($2) - 2) }' | sort -u)
+
+for file in skills/*/SKILL.md; do
+  # shellcheck disable=SC2016
+  while read -r number name; do
+    target="$file"
+    if [ -n "$name" ]; then
+      target="skills/$name/SKILL.md"
+    fi
+    if grep -q "^## $number\. " "$target" 2>/dev/null; then
+      ok "$file points to step $number of $target, and that step exists"
+    else
+      bad "$file points to step $number of $target, and that step does not exist"
+    fi
+  done < <(grep -oE 'step [0-9]+( of `[^`]+`)?' "$file" | sed -E 's/^step ([0-9]+)( of `(.*)`)?$/\1 \3/' | sort -u)
+done
 
 # The installer, in a throwaway home folder.
 home="$(mktemp -d)"

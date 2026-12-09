@@ -1,6 +1,6 @@
 # cbro
 
-cbro is a small set of rules and two skills that tell a coding agent how to work. It knows nothing about any product. `README.md` explains the layout.
+cbro is a small set of rules and three skills that tell a coding agent how to work. It knows nothing about any product. `README.md` explains the layout.
 
 Memory: notion
 
@@ -21,6 +21,6 @@ cbro-code: shellcheck has no rule that measures complexity and none against comm
 3. When a test, a lint rule or a permission can stop a mistake, add that check and delete the text.
 4. Hard stops use the agent's permission settings, branch protection and CI. cbro ships no hook that reads commands or the agent's own output.
 5. cbro supports three agents: Claude Code, Codex and pi. Add another only when the user asks.
-6. A new step starts as a section in `skills/cbro/SKILL.md`. A new rule about code starts as a section in `skills/cbro-code/SKILL.md`. Give either its own skill only when that file no longer fits its limit.
-7. Never put these in this repo: product or company names, session logs, specs, plans, memories, rules about one technology, chat integrations. The names of the memory tools and the issue trackers are the only exceptions.
+6. A new step starts as a section in `skills/cbro/SKILL.md`, or in `skills/cbro-big-feature/SKILL.md` when only a big task needs it. A new rule about code starts as a section in `skills/cbro-code/SKILL.md`. Give a section its own skill only when its file no longer fits the limit.
+7. Never put these in this repo: product or company names, session logs, specs, plans, memories, rules about one technology, chat integrations. The names of the memory tools, the issue trackers and Figma are the only exceptions.
 8. Text copied from another project needs the user's approval and an entry in `THIRD_PARTY.md`.

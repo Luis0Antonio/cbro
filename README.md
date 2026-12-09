@@ -6,7 +6,7 @@ It supports Claude Code, Codex and pi.
 
 ## How it starts
 
-After the install there is nothing to start. Every session of the three agents reads the core rules, in every project. The agent sizes each task and loads the `cbro` skill by itself when the task is normal or big. It loads the `cbro-code` skill before it writes code, in a task of any size.
+After the install there is nothing to start. Every session of the three agents reads the core rules, in every project. The agent sizes each task and loads the `cbro` skill by itself when the task is normal or big. For a big task, and for a task that starts from raw input such as meeting notes, the `cbro` skill sends the agent on to the `cbro-big-feature` skill. The agent loads the `cbro-code` skill before it writes code, in a task of any size.
 
 To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/skill:cbro` in pi.
 
@@ -16,6 +16,7 @@ To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/s
 |---|---|---|
 | `core.md` | Ten working rules and the writing rules | Every session |
 | `skills/cbro/SKILL.md` | The full path of a task, in nine steps | When a task is normal or big |
+| `skills/cbro-big-feature/SKILL.md` | The path of a big task, in eight steps: sort the input, grill, design the screens, plan, build with one agent per job, prove, hand over and clean up | When a task is big or starts from raw input |
 | `skills/cbro-code/SKILL.md` | The rules for code: the least code, the plainest form, no comments | Before it writes code |
 | `install.sh` | Puts them on this computer | Never |
 | `test.sh` | Fails if a file passes its size limit or the installer breaks | Never |
@@ -45,7 +46,9 @@ cbro holds only the way of working. Everything else has a home outside this repo
 |---|---|
 | The stack and the commands of a product | That product's `AGENTS.md` |
 | Decisions and your preferences | The memory tool that the product's `AGENTS.md` names in its `Memory:` line: Notion, files in the repo or an Obsidian vault |
+| The plan of a big task | That same memory tool. The plan stays after the merge |
 | Issues | The issue tracker that the product's `AGENTS.md` names in its `Issues:` line: Linear, Notion or none |
+| The designs of a product | The Figma file that the product's `AGENTS.md` names in its `Figma:` line |
 | Skills for a technology | `~/.agents/skills`, installed after you approve them |
 
 ## Credits

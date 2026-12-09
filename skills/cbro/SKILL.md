@@ -15,7 +15,7 @@ Read the code the change touches before you choose. Tell the user the size and t
 |---|---|---|
 | Small | One file. Easy to undo. No open question. | 5, 6 and 8. |
 | Normal | A bug or a feature that fits the existing structure. | All steps. The plan goes in the chat. |
-| Big | A new module or dependency, a change to stored data, access or money, work across services, or anything hard to undo. | All steps, with a grilling round and a written plan the user approves before any code. |
+| Big | A new module or dependency, a change to stored data, access or money, work across services, anything hard to undo, or a task that starts from raw input such as a recording or meeting notes. | Load the `cbro-big-feature` skill and follow it. |
 
 When two sizes fit, take the smaller one. A change to stored data, access, money or production takes the bigger one. If the task grows while you work, say so and move up a size.
 
@@ -32,14 +32,11 @@ When two sizes fit, take the smaller one. A change to stored data, access, money
 - One decision per question. Put your recommended answer first and say why.
 - Never ask what you can look up or try.
 - Normal task: one round, four questions at most.
-- Big task: a grilling round. Go through the open decisions, hardest to undo first: the goal and who it is for, what is out of scope, the shape of the data, the failure cases, how the result will be proven. Continue until none is open. If an installed skill covers a decision, use it.
 - A question for someone other than the user: write it for the user to carry. Never message anyone yourself.
 
 ## 4. Plan
 
 - Normal task: three to seven lines in the chat. Say what changes, where, and how you will prove it. Then start.
-- Big task: write the plan to a file outside the repo, show it, and wait for a yes before any code. It holds the goal, what is out of scope, steps that can each be proven alone, the risks and how to undo the change. Delete the file when the work merges.
-- If the project's `AGENTS.md` says where plans live, follow it.
 
 ## 5. Build
 
@@ -99,6 +96,8 @@ Each project has one memory tool for code decisions, product decisions and prefe
 If the tool is out of reach from this machine, mark the decision `not recorded` with the reason. Never save it somewhere else instead.
 
 A record holds eight short fields: the decision in one sentence, why, what was rejected, who decided, the date, the product, the status, and a link to the proof.
+
+The plan of a big task lives in the same memory. The `cbro-big-feature` skill gives its form and its rules.
 
 Never edit or delete a recorded decision unless the user tells you to. Write a new one and mark the old one "replaced by" with a link. Never record secrets, session logs, task status or how the code works.
 
