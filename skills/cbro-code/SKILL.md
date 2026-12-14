@@ -11,7 +11,7 @@ Two things overrule this skill, in this order: the user's words in the task, the
 
 ## Least code
 
-Compare the ways to solve the task by the new things each one adds: files, functions, types, options, parameters and dependencies. Among the ways that obey the rules of this skill, take the one that adds the fewest. Lines only break a tie.
+Compare the correct ways to solve the task by the new things each one adds: files, functions, types, options, parameters and dependencies. Among the ways that obey the rules of this skill, take the one that adds the fewest. Lines only break a tie.
 
 - Search before you write. Use what exists, in this order: the language's standard library, a dependency the project already has, code already in the repo.
 - Add a dependency only with the user's yes.

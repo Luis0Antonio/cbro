@@ -43,7 +43,7 @@ A task that gives a list of planned items, such as a whole project in the issue 
 
 ## 5. Build
 
-- Make the smallest change that solves the task. No refactor the task does not need.
+- Make the smallest change that does the task the correct way. No refactor the task does not need.
 - Follow the project's rules for style, branches and commits. If it has none, ask before the first commit or push.
 - If you reach a decision nobody made and it is hard to undo, stop and ask. If it is easy to undo, choose and list it in the handover.
 
