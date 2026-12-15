@@ -24,6 +24,7 @@ When two sizes fit, take the smaller one. A change to stored data, access, money
 - Read the project's `AGENTS.md` or `CLAUDE.md` for the stack and the commands that run and test it. If a command is missing, look for it in the package file, the Makefile and the CI config. If it is still missing, ask once and offer to write the answer into the project's `AGENTS.md`.
 - Find the project's memory tool, as step 9 says. If none is set, ask for it now. Read the past decisions that touch this task there.
 - Find the project's issue tracker. The project's `AGENTS.md` names it in a line that starts with `Issues:`. If that line is missing, ask once with the question tool and write the answer into that file. The options are `linear`, `notion` and `none`. Put first the one the user's own instructions name for this project. If the task names an issue, read it in the issue tracker before you plan.
+- If the project has no `.cbro/features/README.md`, load the `cbro-features` skill, create the feature map, then come back here.
 - If the task uses a technology you have no installed skill for, and a skill would change how you do the work, follow "Propose a skill" below.
 
 ## 3. Ask
@@ -48,6 +49,7 @@ When two sizes fit, take the smaller one. A change to stored data, access, money
 
 - Run the project's checks: tests, types, lint.
 - Run the changed behaviour itself, such as the endpoint, the screen or the command, and show the output. Passing tests do not show that the feature works.
+- If the project has `.cbro/features/`, drive the change as it says, through every entry point its feature file lists. When the change adds or changes a feature, update or write its file as the `cbro-features` skill says, in the same change.
 - For a bug, show it failing before the fix and passing after.
 - A claim counts only if a run shows it. Mark the rest "not verified" and say why.
 - Never weaken or delete a check to make it pass.

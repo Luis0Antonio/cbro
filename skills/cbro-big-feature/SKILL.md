@@ -87,4 +87,5 @@ If you cannot start another agent, build the jobs yourself, one at a time, each 
 ## 8. Clean up
 
 - At the handover, stop each server on your list. Name the worktrees and branches that stay for the user's feedback.
+- Before you remove a worktree, copy its `.cbro/artifacts/` to `~/.cbro/artifacts/<repo>/<branch>/` and name that folder in the report. Git removes ignored files without a warning.
 - When the user says the pull requests merged, remove those worktrees and branches. Never remove one with uncommitted or unpushed work. Remove nothing else without the user's yes.

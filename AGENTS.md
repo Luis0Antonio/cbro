@@ -1,6 +1,6 @@
 # cbro
 
-cbro is a small set of rules and four skills that tell a coding agent how to work. It knows nothing about any product. `README.md` explains the layout.
+cbro is a small set of rules and six skills that tell a coding agent how to work. It knows nothing about any product. `README.md` explains the layout.
 
 Memory: notion
 
