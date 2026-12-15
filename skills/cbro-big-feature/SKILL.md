@@ -39,7 +39,7 @@ The project's `AGENTS.md` names its Figma file in a line that starts with `Figma
 
 ## 4. Plan
 
-Write the plan as one record in the project's memory, which step 9 of `cbro` names. Number it after the last plan there and name it, as in `22-inventory`. It holds these sections:
+Write the plan as one record in the project's memory, which step 9 of `cbro` names. Number it after the last plan there and name it, as in `22-inventory`. After you save it, search the memory for that number again. If another plan holds it, the plan saved later takes the next number. The plan holds these sections:
 
 1. For the user: what changes, in words, with no code, and what is out of scope.
 2. For agents: the steps, with file and line references. Each step can be proven alone.
