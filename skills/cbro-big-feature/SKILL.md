@@ -9,6 +9,7 @@ Use this skill for a big task, when the `cbro` skill sends you here. Do step 2 o
 
 ## 1. Sort the input
 
+- A task that starts from a meeting goes through the `cbro-meeting` skill first. When the tasks it filed come here, they are the items of this step.
 - List what the task asks for, item by item. Raw input, such as a video, a recording, a photo of notes or meeting notes, holds several items.
 - Check each item against the code and against the open work: branches, worktrees and pull requests. Mark it already done, in progress elsewhere or pending. Name the file or the pull request that shows it.
 - List the worktrees and branches that an earlier task left behind after its pull request merged. Offer to remove them.
