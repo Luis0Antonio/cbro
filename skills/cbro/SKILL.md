@@ -19,6 +19,8 @@ Read the code the change touches before you choose. Tell the user the size and t
 
 When two sizes fit, take the smaller one. A change to stored data, access, money or production takes the bigger one. If the task grows while you work, say so and move up a size.
 
+A task that gives a list of planned items, such as a whole project in the issue tracker, is a long task, whatever its size. Load the `cbro-long-task` skill and follow it in place of the table.
+
 ## 2. Equip
 
 - Read the project's `AGENTS.md` or `CLAUDE.md` for the stack and the commands that run and test it. If a command is missing, look for it in the package file, the Makefile and the CI config. If it is still missing, ask once and offer to write the answer into the project's `AGENTS.md`.
@@ -69,7 +71,7 @@ For normal and big tasks.
 Say "built", never "done". Report in this order:
 
 1. What changed, in the user's terms.
-2. The proof.
+2. The proof and the demo.
 3. What is not verified.
 4. Decisions you made alone.
 5. What is left.

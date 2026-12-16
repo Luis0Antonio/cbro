@@ -76,16 +76,16 @@ If you cannot start another agent, build the jobs yourself, one at a time, each 
 ## 6. Prove and review
 
 - Accept a job only with its proof: a run of the changed behaviour, as step 6 of `cbro` says. For a screen, that is a screenshot or a recording from the running application.
-- Then merge the branches of all jobs in one more worktree. Run them together there and prove what counts as finished. Leave the user's checkout as it is.
+- Then merge the branches of all jobs in one more worktree. Run them together there, prove what counts as finished and record the demo. Leave the user's checkout as it is.
 - Review each job as step 7 of `cbro` says, before the user sees it. A proven finding goes back to the job that owns the file.
 
 ## 7. Hand over
 
-- Push each job's branch and open one pull request per job, with its proof in the description. The user merges.
+- Push each job's branch and open one pull request per job, with its proof in the description. Merge them only when the user approves the work.
 - Report as step 8 of `cbro` says. Add one table for all jobs: the job, its pull request, its proof and the decision it needs from the user.
 
 ## 8. Clean up
 
 - At the handover, stop each server on your list. Name the worktrees and branches that stay for the user's feedback.
 - Before you remove a worktree, copy its `.cbro/artifacts/` to `~/.cbro/artifacts/<repo>/<branch>/` and name that folder in the report. Git removes ignored files without a warning.
-- When the user says the pull requests merged, remove those worktrees and branches. Never remove one with uncommitted or unpushed work. Remove nothing else without the user's yes.
+- When the pull requests have merged, remove those worktrees and branches. Never remove one with uncommitted or unpushed work. Remove nothing else without the user's yes.

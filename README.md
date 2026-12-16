@@ -6,7 +6,7 @@ It supports Claude Code, Codex and pi.
 
 ## How it starts
 
-After the install there is nothing to start. Every session of the three agents reads the core rules, in every project. The agent sizes each task and loads the `cbro` skill by itself when the task is normal or big. For a big task, and for a task that starts from raw input such as meeting notes, the `cbro` skill sends the agent on to the `cbro-big-feature` skill. A task that starts from a meeting goes through the `cbro-meeting` skill first, which plans it as one issue per task. The agent loads the `cbro-code` skill before it writes code, in a task of any size. In a normal or big task, the `cbro` skill sends the agent to the `cbro-features` skill when the project has no feature map yet.
+After the install there is nothing to start. Every session of the three agents reads the core rules, in every project. The agent sizes each task and loads the `cbro` skill by itself when the task is normal or big. For a big task, and for a task that starts from raw input such as meeting notes, the `cbro` skill sends the agent on to the `cbro-big-feature` skill. A task that starts from a meeting goes through the `cbro-meeting` skill first, which plans it as one issue per task. For a list of planned items, such as a whole project in the issue tracker, the `cbro` skill sends the agent to the `cbro-long-task` skill. The agent loads the `cbro-code` skill before it writes code, in a task of any size. In a normal or big task, the `cbro` skill sends the agent to the `cbro-features` skill when the project has no feature map yet.
 
 To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/skill:cbro` in pi.
 
@@ -18,6 +18,7 @@ To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/s
 | `skills/cbro/SKILL.md` | The full path of a task, in nine steps | When a task is normal or big |
 | `skills/cbro-big-feature/SKILL.md` | The path of a big task, in eight steps: sort the input, grill, design the screens, plan, build with one agent per job, prove, hand over and clean up | When a task is big or starts from raw input |
 | `skills/cbro-meeting/SKILL.md` | The planning of work that starts from a meeting, in six steps: read the meeting, pick the topic, split it into tasks, ask what matters once, file one issue per task and hand the tasks to the build | When a task starts from a meeting |
+| `skills/cbro-long-task/SKILL.md` | The path of a long task, in six steps: read the whole list, ask only what matters, record the run, build one item at a time, do not stop while an item can be built, and hand over | When a task gives a list of planned items, such as a whole project in the issue tracker |
 | `skills/cbro-code/SKILL.md` | The rules for code: the least code, the plainest form, no comments | Before it writes code |
 | `skills/cbro-features/SKILL.md` | How to write a project's feature map: launch, check, drive and clean up the app, and one file per feature with the steps that prove it | When a project has no `.cbro/features/README.md` |
 | `skills/cbro-features/references/` | Example feature files and the conventions of their index | While it writes a feature map |
@@ -50,7 +51,7 @@ cbro holds only the way of working. Everything else has a home outside this repo
 |---|---|
 | The stack and the commands of a product | That product's `AGENTS.md` |
 | Decisions and your preferences | The memory tool that the product's `AGENTS.md` names in its `Memory:` line: Notion, files in the repo or an Obsidian vault |
-| The plan of a big task | That same memory tool. The plan stays after the merge |
+| The plan of a big task and the record of a long task | That same memory tool. Both stay after the merge |
 | The feature map of a product | That product's `.cbro/features/`, committed. Its proof goes in `.cbro/artifacts/`, which git ignores |
 | Issues | The issue tracker that the product's `AGENTS.md` names in its `Issues:` line: Linear, Notion or none |
 | The designs of a product | The Figma file that the product's `AGENTS.md` names in its `Figma:` line |

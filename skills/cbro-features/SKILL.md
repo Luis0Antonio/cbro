@@ -53,4 +53,4 @@ Fix what fails, and run the cleanup after every failed try, so that no try leave
 
 ## 5. Hand over
 
-When the `cbro` skill sent you here, go back to its step 2 and go on with the task. The map ships with the task's change. In a big task, commit the map on its own branch, open its pull request first and start every job's worktree from that branch. When the user asked only for the map, report as step 8 of `cbro` says. When the map no longer matches the app, the `cbro-features-upkeep` skill corrects it.
+When the `cbro` skill sent you here, go back to its step 2 and go on with the task. The map ships with the task's change. In a big or long task, commit the map on its own branch, open its pull request first and start every worktree of the task from that branch. When the user asked only for the map, report as step 8 of `cbro` says. When the map no longer matches the app, the `cbro-features-upkeep` skill corrects it.
