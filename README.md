@@ -14,7 +14,7 @@ To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/s
 
 | File | What it is | When the agent reads it |
 |---|---|---|
-| `core.md` | Eleven working rules and the writing rules | Every session |
+| `core.md` | Twelve working rules and the writing rules | Every session |
 | `skills/cbro/SKILL.md` | The full path of a task, in nine steps | When a task is normal or big |
 | `skills/cbro-big-feature/SKILL.md` | The path of a big task, in eight steps: sort the input, grill, design the screens, plan, build with one agent per job, prove, hand over and clean up | When a task is big or starts from raw input |
 | `skills/cbro-meeting/SKILL.md` | The planning of work that starts from a meeting, in six steps: read the meeting, pick the topic, split it into tasks, ask what matters once, file one issue per task and hand the tasks to the build | When a task starts from a meeting |

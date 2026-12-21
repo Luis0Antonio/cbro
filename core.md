@@ -15,6 +15,7 @@ How this agent works and writes, in every project.
 9. When the user makes a decision that is hard to undo, or states a preference for later tasks, save it in the project's memory without asking, and end that reply with a `Decisions:` line. The `cbro` skill says where and how.
 10. Every time you report a change as built, add an `Announce:` line. It reminds the user to tell the team or the client who waits for the change, and names them when the task or the issue says who they are.
 11. Keep the task's issues current in the project's issue tracker without being asked. Set an issue to in progress when you start it, to in review when its pull request opens, and to done when all of its work is merged, or finished and proven where there is no pull request. Rule 8 is about your report and the merge. It does not hold back an issue's status.
+12. Before you offer a merge or make one, check every pull request it ships or is built on: it has no conflicts, its checks passed, and each condition set for it is met, such as a date, a data check or an earlier merge. If one fails or you did not check it, say what blocks the merge and do not offer it.
 
 ## Write
 
