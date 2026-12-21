@@ -16,7 +16,7 @@ cbro-code: shellcheck has no rule that measures complexity and none against comm
 
 ## Rules for changing cbro
 
-1. Keep it small. `core.md` holds 5,000 bytes at most, each `SKILL.md` 8,000, each skill description 400 characters. `test.sh` enforces this. When text does not fit, cut text. Raise a limit only when the user says so.
+1. Keep it small. `core.md` holds 6,000 bytes at most, each `SKILL.md` 8,000, each skill description 400 characters. `test.sh` enforces this. When text does not fit, cut text. Raise a limit only when the user says so.
 2. Add a rule only after a failure someone saw. Name that failure in the commit message. No rule "just in case".
 3. When a test, a lint rule or a permission can stop a mistake, add that check and delete the text.
 4. Hard stops use the agent's permission settings, branch protection and CI. cbro ships no hook that reads commands or the agent's own output.

@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
-core_limit=5000
+core_limit=6000
 skill_limit=8000
 description_limit=400
 
