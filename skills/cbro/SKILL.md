@@ -27,29 +27,33 @@ A task that gives a list of planned items, such as a whole project in the issue 
 - Find the project's memory tool, as step 9 says. If none is set, ask for it now. Read the past decisions that touch this task there.
 - Find the project's issue tracker. The project's `AGENTS.md` names it in a line that starts with `Issues:`. If that line is missing, ask once with the question tool and write the answer into that file. The options are `linear`, `notion` and `none`. Put first the one the user's own instructions name for this project. If the task names an issue, read it in the issue tracker before you plan.
 - If the project has no `.cbro/features/README.md`, load the `cbro-features` skill, create the feature map, then come back here.
-- If the task uses a technology you have no installed skill for, and a skill would change how you do the work, follow "Propose a skill" below.
+- If the task uses a technology you have no installed skill for, and a skill would change how you do the work, follow `references/propose-a-skill.md`.
 
 ## 3. Ask
 
-- Use the question tool, which is `AskUserQuestion` in Claude Code. If the agent has no question tool, ask in the reply and wait.
+- Use the question tool, which is `AskUserQuestion` in Claude Code. If the agent has no question tool, ask in the reply.
 - One decision per question. Put your recommended answer first and say why.
+- The user may see only the question. Explain in it each name they may not know, such as a service or an internal term.
 - Never ask what you can look up or try.
 - Normal task: one round, four questions at most.
+- When part of the task does not depend on the answer, ask in a message, because the question tool waits, and build that part. Use the question tool when nothing else is left to build. Always stop for the approval of a design or a plan and for anything hard to undo.
 - A question for someone other than the user: write it for the user to carry. Never message anyone yourself.
 
 ## 4. Plan
 
-- Normal task: three to seven lines in the chat. Say what changes, where, and how you will prove it. Then start.
+- Normal task: three to seven lines in the chat. Say what changes, where, and the test, number or behaviour that will prove it. Then start.
 
 ## 5. Build
 
 - Make the smallest change that does the task the correct way. No refactor the task does not need.
+- Tell the user in one line when you start a major part, change the plan, launch something slow or wait for something. Name what you wait for.
 - Follow the project's rules for style, branches and commits. If it has none, ask before the first commit or push.
 - If you reach a decision nobody made and it is hard to undo, stop and ask. If it is easy to undo, choose and list it in the handover.
 
 ## 6. Prove
 
-- Run the project's checks: tests, types, lint.
+- While you work, run only the checks of what you changed. Run all of the project's checks, tests, types and lint, once, when no fix is left. In a task with a review, that is after step 7.
+- Do not run a passing check again while the code is unchanged, whoever ran it. Read its output instead. A change to stored data, access, money or production, and a bug that is hard to reproduce, get as many checks and runs as they need.
 - Run the changed behaviour itself, such as the endpoint, the screen or the command, and show the output. Passing tests do not show that the feature works.
 - If the project has `.cbro/features/`, drive the change as it says, through every entry point its feature file lists. When the change adds or changes a feature, update or write its file as the `cbro-features` skill says, in the same change.
 - For a bug, show it failing before the fix and passing after.
@@ -63,7 +67,8 @@ For normal and big tasks.
 - Start a fresh agent. Give it the goal and the diff. Do not give it your reasoning or your conclusion.
 - Its job is to break the change. Each finding needs proof: a command, a test or an input that shows the wrong result.
 - List a finding without proof as "unproven". Do not act on it.
-- Fix what is proven, then repeat step 6.
+- Fix what is proven, then repeat step 6 for what the fix changed. Then do the full run.
+- When the task adds or changes a screen, a fresh agent also opens it running and names what looks worst, as a demanding designer would. This is one round, and its proof is a screenshot. Fix what you agree with. List the rest in the handover, with each finding against a design the user approved.
 - If you cannot start another agent, reread the diff yourself and say the review was not independent.
 
 ## 8. Hand over
@@ -104,16 +109,3 @@ A record holds eight short fields: the decision in one sentence, why, what was r
 The plan of a big task lives in the same memory. The `cbro-big-feature` skill gives its form and its rules.
 
 Never edit or delete a recorded decision unless the user tells you to. Write a new one and mark the old one "replaced by" with a link. Never record secrets, session logs, task status or how the code works.
-
-## Propose a skill
-
-A skill is a set of instructions the agent will obey, and it can ship scripts. Read it before the user trusts it.
-
-1. Search by technology name only, for example `DISABLE_TELEMETRY=1 bunx skills find react`. Check the technology's own repo and docs for an official skill, and prefer that one. Never put a product or company name in a search.
-2. Download the candidate to a temporary folder at an exact commit. Run nothing from it.
-3. Read every file. Note what it tells the agent to do, and list its scripts, hooks, network calls and any request for credentials.
-4. Ask the user one question that gives the name, the source, the commit, the size, the list from point 3 and your recommendation.
-5. On a yes, copy the folder you read to `~/.agents/skills/<name>`. Write the source, the commit and the date in `~/.agents/skills/<name>/.source`. Link the folder into `~/.claude/skills/<name>`, the same place in every other Claude Code account folder, and `~/.codex/skills/<name>`.
-6. An update follows the same points. Never install or update a skill the user has not approved.
-
-A new skill may not load until the next session. Until then, read its `SKILL.md` directly.

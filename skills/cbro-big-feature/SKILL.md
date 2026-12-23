@@ -43,7 +43,7 @@ The project's `AGENTS.md` names its Figma file in a line that starts with `Figma
 Write the plan as one record in the project's memory, which step 9 of `cbro` names. Number it after the last plan there and name it, as in `22-inventory`. After you save it, search the memory for that number again. If another plan holds it, the plan saved later takes the next number. The plan holds these sections:
 
 1. For the user: what changes, in words, with no code, and what is out of scope.
-2. For agents: the steps, with file and line references. Each step can be proven alone.
+2. For agents: the steps, with file and line references. Each step names the test, number or behaviour that proves it alone.
 3. The jobs: for each one its branch and the files it owns. No file has two owners.
 4. The contract, when there are two or more jobs: every name, field and route that more than one job uses. It wins over the other sections.
 5. The risks, and how to undo the change.
@@ -66,8 +66,10 @@ You coordinate. You write no code, even when the plan has one job.
   - the files to read first
   - its steps from the plan and the whole contract, as text
   - the project's rules from its `AGENTS.md`, and these three: never deploy, never change a production setting, stop only a server it started
+  - the first two points of step 6 of `cbro`, as text. With two or more jobs, the full run is yours
   - what to return: the proof that step 6 of `cbro` asks for, its open questions, and each server it started
-- A job never asks the user. It returns its questions to you. Ask the user once, with the questions of all jobs in one round.
+- A job never asks the user. It returns its questions to you. Ask the user once, with the questions of all jobs in one round. The jobs that need no answer go on.
+- Give the user the updates that step 5 of `cbro` asks for.
 - Only you change the contract. When you do, tell every job.
 - Keep a list of each worktree, branch and server that you and the jobs create.
 
@@ -76,8 +78,8 @@ If you cannot start another agent, build the jobs yourself, one at a time, each 
 ## 6. Prove and review
 
 - Accept a job only with its proof: a run of the changed behaviour, as step 6 of `cbro` says. For a screen, that is a screenshot or a recording from the running application.
-- Then merge the branches of all jobs in one more worktree. Run them together there, prove what counts as finished and record the demo. Leave the user's checkout as it is.
 - Review each job as step 7 of `cbro` says, before the user sees it. A proven finding goes back to the job that owns the file.
+- When no fix is left, merge the branches of all jobs in one more worktree. Run all checks and the jobs together there, prove what counts as finished and record the demo. A failure goes back to the job that owns the file, then run this again. Leave the user's checkout as it is.
 
 ## 7. Hand over
 
