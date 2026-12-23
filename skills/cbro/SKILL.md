@@ -67,8 +67,9 @@ For normal and big tasks.
 - Start a fresh agent. Give it the goal and the diff. Do not give it your reasoning or your conclusion.
 - Its job is to break the change. Each finding needs proof: a command, a test or an input that shows the wrong result.
 - List a finding without proof as "unproven". Do not act on it.
-- Fix what is proven, then repeat step 6 for what the fix changed. Then do the full run.
 - When the task adds or changes a screen, a fresh agent also opens it running and names what looks worst, as a demanding designer would. This is one round, and its proof is a screenshot. Fix what you agree with. List the rest in the handover, with each finding against a design the user approved.
+- Fix what is proven, then repeat step 6 for what the fix changed.
+- Then do the full run.
 - If you cannot start another agent, reread the diff yourself and say the review was not independent.
 
 ## 8. Hand over

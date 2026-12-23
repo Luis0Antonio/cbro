@@ -52,7 +52,7 @@ You coordinate. You write no code.
 - Take the first pending item in build order.
 - Start a fresh agent for it, in its own worktree on its own branch, with a brief as step 5 of `cbro-big-feature` says. In that brief the list is the approved plan, and the steps are the item's text and the answers that touch it. The agent also returns the item's demo, or the reason it has none.
 - An item that needs work not merged yet, or changes the same files, starts from that work's branch. Its pull request says so.
-- Accept the item only with the proof that step 6 of `cbro` asks for. Review it as step 7 of `cbro` says. A proven finding goes back to the agent that built the item.
+- Accept the item only with the proof that step 6 of `cbro` asks for. Review it as step 7 of `cbro` says. A proven finding goes back to the agent that built the item. The full run of each item is yours, when no fix is left.
 - Push the branch and open the item's pull request, with the proof and the demo in the description.
 - Then take the next item. Do not wait for the merge.
 

@@ -66,7 +66,7 @@ You coordinate. You write no code, even when the plan has one job.
   - the files to read first
   - its steps from the plan and the whole contract, as text
   - the project's rules from its `AGENTS.md`, and these three: never deploy, never change a production setting, stop only a server it started
-  - the first two points of step 6 of `cbro`, as text. With two or more jobs, the full run is yours
+  - the first two points of step 6 of `cbro`, as text, and that the coordinator does the full run, after the review
   - what to return: the proof that step 6 of `cbro` asks for, its open questions, and each server it started
 - A job never asks the user. It returns its questions to you. Ask the user once, with the questions of all jobs in one round. The jobs that need no answer go on.
 - Give the user the updates that step 5 of `cbro` asks for.
@@ -78,8 +78,9 @@ If you cannot start another agent, build the jobs yourself, one at a time, each 
 ## 6. Prove and review
 
 - Accept a job only with its proof: a run of the changed behaviour, as step 6 of `cbro` says. For a screen, that is a screenshot or a recording from the running application.
-- Review each job as step 7 of `cbro` says, before the user sees it. A proven finding goes back to the job that owns the file.
-- When no fix is left, merge the branches of all jobs in one more worktree. Run all checks and the jobs together there, prove what counts as finished and record the demo. A failure goes back to the job that owns the file, then run this again. Leave the user's checkout as it is.
+- Review each job as step 7 of `cbro` says, without its full run, before the user sees it. A proven finding goes back to the job that owns the file.
+- With two or more jobs, merge their branches in one more worktree as soon as you accept them all, and run the jobs together there while the reviews run. A failure goes back to the job that owns the file. Leave the user's checkout as it is.
+- When no fix is left, bring the fixes together. Run all checks once and the jobs together again if a fix changed one, prove what counts as finished and record the demo. A failure goes back to the job that owns the file, then run this again.
 
 ## 7. Hand over
 
