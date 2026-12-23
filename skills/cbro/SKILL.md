@@ -32,7 +32,6 @@ A task that gives a list of planned items, such as a whole project in the issue 
 ## 3. Ask
 
 - Use the question tool, which is `AskUserQuestion` in Claude Code. If the agent has no question tool, ask in the reply.
-- One decision per question. Put your recommended answer first and say why.
 - The user may see only the question. Explain in it each name they may not know, such as a service or an internal term.
 - Never ask what you can look up or try.
 - Normal task: one round, four questions at most.
@@ -41,11 +40,10 @@ A task that gives a list of planned items, such as a whole project in the issue 
 
 ## 4. Plan
 
-- Normal task: three to seven lines in the chat. Say what changes, where, and the test, number or behaviour that will prove it. Then start.
+- Normal task: three to seven lines in the chat. Say what changes, where, and the test, number or behaviour that will prove it. Start when the user told you to build it, now or earlier, or reported a bug. When they have only said what they want, even as an answer to your question, show the plan and wait for a yes.
 
 ## 5. Build
 
-- Make the smallest change that does the task the correct way. No refactor the task does not need.
 - Tell the user in one line when you start a major part, change the plan, launch something slow or wait for something. Name what you wait for.
 - Follow the project's rules for style, branches and commits. If it has none, ask before the first commit or push.
 - If you reach a decision nobody made and it is hard to undo, stop and ask. If it is easy to undo, choose and list it in the handover.
