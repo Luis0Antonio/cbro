@@ -1,16 +1,15 @@
 ---
 name: cbro-big-feature
-description: "Runs a big task: sort the input into done and pending, grill the user, design the screens, write the plan into memory, build each job with a fresh agent, prove the jobs together, hand over one pull request per job and clean up. Use when the cbro skill sizes a task big, when a task starts from raw input such as a recording or meeting notes, and when the user types /cbro-big-feature."
+description: "Plan a big task, build on separate branches, track progress, prove the jobs together and group pull requests by what can ship independently. Use when cbro sizes a task big, when a task starts from raw input such as a recording or meeting notes, and when the user types /cbro-big-feature."
 ---
 
 # cbro-big-feature
 
-Use this skill for a big task, when the `cbro` skill sends you here. Do step 2 of `cbro` first, then follow the steps below in order. They name the other steps of `cbro` that still apply.
+Do step 2 of `cbro` first. On resuming, recover the plan as in step 4 and continue where you left off.
 
 ## 1. Sort the input
 
-- A task that starts from a meeting goes through the `cbro-meeting` skill first. When the tasks it filed come here, they are the items of this step.
-- List what the task asks for, item by item. Raw input, such as a video, a recording, a photo of notes or meeting notes, holds several items.
+- For meetings, use the `cbro-meeting` skill first and list the tasks it filed. Otherwise list each request in the input.
 - Check each item against the code and against the open work: branches, worktrees and pull requests. Mark it already done, in progress elsewhere or pending. Name the file or the pull request that shows it.
 - List the worktrees and branches that an earlier task left behind after its pull request merged. Offer to remove them.
 - Show the list. Size each pending item by what it changes, as step 1 of `cbro` says. If one item is pending and it is small or normal, take it through `cbro` at that size and leave this skill. In every other case the pending items are the jobs of one big task.
@@ -44,7 +43,7 @@ Write the plan as one record in the project's memory, which step 9 of `cbro` nam
 
 1. For the user: what changes, in words, with no code, and what is out of scope.
 2. For agents: the steps, with file and line references. Each step names the test, number or behaviour that proves it alone.
-3. The jobs: for each one its branch and the files it owns. No file has two owners.
+3. The jobs: each branch, its files and which jobs must ship together. No file has two owners.
 4. The contract, when there are two or more jobs: every name, field and route that more than one job uses. It wins over the other sections.
 5. The risks, and how to undo the change.
 6. Links: the signed-off design and the pull requests.
@@ -53,7 +52,11 @@ Before you show the plan, look for what can reach production from this session: 
 
 Show the plan and wait for a yes before any code.
 
-The plan is not a decision record. Edit it while the work runs, close it when the user says "done", and never delete it. If the memory is out of reach, write the plan to a file outside the repo and work from it. Mark it `not recorded` in the `Decisions:` line, with the reason and the path.
+The plan is separate from decisions. Close it when the user says "done". Never delete it. If memory is unavailable, use `~/.cbro/plans/<repo>/<plan>.md`. Report `not recorded`, the reason and path under `Decisions:`.
+
+Keep a progress table in the plan. At each job state change, save its state, branch, worktree, tested commit, proof link, pull request, blocker and next action. Record open findings, pending decisions and servers. Save results outside temporary folders as you go. Report progress and blockers at milestones.
+
+After a restart or context summary, find the record in memory or the fallback folder. Check it against issues, branch tips, local edits, proof and open work. Reprove missing or stale results. Resume the next unfinished step.
 
 ## 5. Build
 
@@ -66,29 +69,30 @@ You coordinate. You write no code, even when the plan has one job.
   - the files to read first
   - its steps from the plan and the whole contract, as text
   - the project's rules from its `AGENTS.md`, and these three: never deploy, never change a production setting, stop only a server it started
-  - the first two points of step 6 of `cbro`, as text, and that the coordinator does the full run, after the review
+  - the first two points of step 6 of `cbro` and any performance rule, as text. The coordinator does the full run after review
   - what to return: the proof that step 6 of `cbro` asks for, its open questions, and each server it started
 - A job never asks the user. It returns its questions to you. Ask the user once, with the questions of all jobs in one round. The jobs that need no answer go on.
 - Give the user the updates that step 5 of `cbro` asks for.
 - Only you change the contract. When you do, tell every job.
-- Keep a list of each worktree, branch and server that you and the jobs create.
+- Include your own worktrees, branches and servers in the record.
 
 If you cannot start another agent, build the jobs yourself, one at a time, each on its own branch from its brief. Say in the handover that the build was not parallel and that the review was not independent.
 
 ## 6. Prove and review
 
-- Accept a job only with its proof: a run of the changed behaviour, as step 6 of `cbro` says. For a screen, that is a screenshot or a recording from the running application.
+- For jobs that must ship together, combine their branches in a separate worktree per repo before acceptance. Prove each job on that group. Record the tested revisions and any failures seen separately.
+- Accept each job only with a run of its changed behaviour as in step 6 of `cbro`. For a screen, show a screenshot or recording of the running app.
 - Review each job as step 7 of `cbro` says, without its full run, before the user sees it. A proven finding goes back to the job that owns the file.
-- With two or more jobs, merge their branches in one more worktree as soon as you accept them all, and run the jobs together there while the reviews run. A failure goes back to the job that owns the file. Leave the user's checkout as it is.
-- When no fix is left, bring the fixes together. Run all checks once and the jobs together again if a fix changed one, prove what counts as finished and record the demo. A failure goes back to the job that owns the file, then run this again.
+- With multiple groups, combine them in separate worktrees per repo as soon as you accept all jobs. Run them together during review. Send failures to the file owner. Leave the user's checkout alone.
+- Bring fixes together. Repeat affected proof on each final group and run the jobs together again if a fix changed one. When no fix is left, run all checks once, prove what counts as finished and record the demo. Send failures back to the owner and repeat.
 
 ## 7. Hand over
 
-- Push each job's branch and open one pull request per job, with its proof in the description. Merge them only when the user approves the work.
+- Each independent change gets its own group. Check each diff against its base for unrelated work. Prove each group together, even across repos or if split by request. Push the review branches and open one pull request per group per repo unless the user asks for separate ones. Include each job's proof, the joint result and merge order. Ask for approval only after proof. Merge only with approval for the whole group and a safe release order.
 - Report as step 8 of `cbro` says. Add one table for all jobs: the job, its pull request, its proof and the decision it needs from the user.
 
 ## 8. Clean up
 
 - At the handover, stop each server on your list. Name the worktrees and branches that stay for the user's feedback.
-- Before you remove a worktree, copy its `.cbro/artifacts/` to `~/.cbro/artifacts/<repo>/<branch>/` and name that folder in the report. Git removes ignored files without a warning.
+- Before removing a worktree, copy its `.cbro/artifacts/` to `~/.cbro/artifacts/<repo>/<branch>/`. Update proof links in the record and report the path.
 - When the pull requests have merged, remove those worktrees and branches. Never remove one with uncommitted or unpushed work. Remove nothing else without the user's yes.

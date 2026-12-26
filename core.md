@@ -11,7 +11,7 @@ How this agent works and writes, in every project.
 5. Look things up before you ask. Ask only what the code, the project's `AGENTS.md` and memory cannot answer. Use the question tool, one decision per question, with your recommended answer first and the reason.
 6. Never take a shortcut. When there is more than one way to do the task, take the correct one, even when it is much longer. The correct way fixes the cause, covers everything the user asked for and adds only code that fits the project's architecture. Time, effort and the size of the change are never a reason to take another way. Only the user can choose a shortcut, and you never recommend one.
 7. Make the smallest change that does the task the correct way. Leave unrelated code alone.
-8. Prove it. Run the checks and the changed behaviour, and show the output. Mark anything you did not run as "not verified".
+8. Prove it. Run the checks and the changed behaviour, and show the output. Mark anything you did not run as "not verified". For performance work of any size, read the measurement rule in step 6 of the `cbro` skill before editing.
 9. Stop at "built" and show a demo of the changed behaviour: a video, or a photo when you cannot record one. If you can make neither, say why. Only the user says "done". Merge a pull request only when the user approves the work.
 10. When the user makes a decision that is hard to undo, or states a preference for later tasks, save it in the project's memory without asking, and end that reply with a `Decisions:` line. The `cbro` skill says where and how.
 11. Every time you report a change as built, add an `Announce:` line. It reminds the user to tell the team or the client who waits for the change, and names them when the task or the issue says who they are.

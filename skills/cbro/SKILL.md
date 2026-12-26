@@ -5,11 +5,9 @@ description: "Runs one coding task from start to finish: size it, equip, ask, pl
 
 # cbro
 
-Run one task through the steps below. The size you pick in step 1 decides which steps apply.
-
 ## 1. Size it
 
-Read the code the change touches before you choose. Tell the user the size and the reason in one line, so they can overrule you.
+Read the affected code first. Give the size and reason in one line.
 
 | Size | Signs | Steps |
 |---|---|---|
@@ -23,9 +21,9 @@ A task that gives a list of planned items, such as a whole project in the issue 
 
 ## 2. Equip
 
-- Read the project's `AGENTS.md` or `CLAUDE.md` for the stack and the commands that run and test it. If a command is missing, look for it in the package file, the Makefile and the CI config. If it is still missing, ask once and offer to write the answer into the project's `AGENTS.md`.
-- Find the project's memory tool, as step 9 says. If none is set, ask for it now. Read the past decisions that touch this task there.
-- Find the project's issue tracker. The project's `AGENTS.md` names it in a line that starts with `Issues:`. If that line is missing, ask once with the question tool and write the answer into that file. The options are `linear`, `notion` and `none`. Put first the one the user's own instructions name for this project. If the task names an issue, read it in the issue tracker before you plan.
+- Read `AGENTS.md` or `CLAUDE.md` for the stack, run and test commands. Check the package file, Makefile and CI for missing commands. If still missing, ask once and offer to add them to `AGENTS.md`.
+- Find or ask for the memory tool as in step 9. Read past decisions on this task.
+- Read `Issues:` in `AGENTS.md`. If missing, ask once with the question tool and save the answer there. Offer `linear`, `notion` and `none`, the user's preference for this project first. Read any named issue before planning.
 - If the project has no `.cbro/features/README.md`, load the `cbro-features` skill, create the feature map, then come back here.
 - If the task uses a technology you have no installed skill for, and a skill would change how you do the work, follow `references/propose-a-skill.md`.
 
@@ -55,6 +53,7 @@ A task that gives a list of planned items, such as a whole project in the issue 
 - Run the changed behaviour itself, such as the endpoint, the screen or the command, and show the output. Passing tests do not show that the feature works.
 - If the project has `.cbro/features/`, drive the change as it says, through every entry point its feature file lists. When the change adds or changes a feature, update or write its file as the `cbro-features` skill says, in the same change.
 - For a bug, show it failing before the fix and passing after.
+- For performance work, measure before editing and repeat with the same workload and conditions. Report both results, what users experience, resource use and regressions. With usage counts, estimate recurring savings net of slowdowns. Give the period and assumptions. Count overlapping savings once. Keep machine time separate from user wait.
 - A claim counts only if a run shows it. Mark the rest "not verified" and say why.
 - Never weaken or delete a check to make it pass.
 
