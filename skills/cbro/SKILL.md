@@ -74,7 +74,7 @@ For normal and big tasks.
 Say "built" only for what you proved. Never say "done". Report in this order:
 
 1. What changed, in the user's terms.
-2. What you ran, what you expected and what you saw. Include the demo from core rule 9.
+2. What you ran and expected. Show the relevant output and the demo from core rule 9.
 3. What failed or is "not verified", and why.
 4. Decisions you made alone.
 5. What is left.

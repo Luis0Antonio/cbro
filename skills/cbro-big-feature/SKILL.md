@@ -70,7 +70,7 @@ You coordinate. You write no code, even when the plan has one job.
   - its steps from the plan and the whole contract, as text
   - the project's rules from its `AGENTS.md`, and these three: never deploy, never change a production setting, stop only a server it started
   - core rules 8 and 9 and step 6 of `cbro` as text. The job runs focused checks and tries its own change. Only the coordinator does the full run after review
-  - a request for the steps, expected and actual results, demo, what it could not verify and why, open questions and each server it started
+  - a request for the steps, expected results, actual output, demo, what it could not verify and why, open questions and each server it started
 - A job never asks the user. It returns its questions to you. Ask the user once, with the questions of all jobs in one round. The jobs that need no answer go on.
 - Give the user the updates that step 5 of `cbro` asks for.
 - Only you change the contract. When you do, tell every job.
