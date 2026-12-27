@@ -48,14 +48,14 @@ A task that gives a list of planned items, such as a whole project in the issue 
 
 ## 6. Prove
 
-- While you work, run only the checks of what you changed. Run all of the project's checks, tests, types and lint, once, when no fix is left. In a task with a review, that is after step 7.
-- Do not run a passing check again while the code is unchanged, whoever ran it. Read its output instead. A change to stored data, access, money or production, and a bug that is hard to reproduce, get as many checks and runs as they need.
-- Run the changed behaviour itself, such as the endpoint, the screen or the command, and show the output. Passing tests do not show that the feature works.
-- If the project has `.cbro/features/`, drive the change as it says, through every entry point its feature file lists. When the change adds or changes a feature, update or write its file as the `cbro-features` skill says, in the same change.
-- For a bug, show it failing before the fix and passing after.
+- Run focused checks as you work. Run all project checks, including tests, types and lint, once after the last fix and any review in step 7.
+- Reuse a passing check's output for the same code and inputs, whoever ran it. Repeat as needed for stored data, access, money, production or a bug that is hard to reproduce.
+- Even when tests pass, try each requested outcome through the real screen, command or API. Check the result and side effects. For example, reopen a saved record. Try a relevant failure case too. For written instructions, follow the changed steps.
+- When `.cbro/features/` exists, drive every entry point the feature file lists. If you add or change a feature, write or update its file in the same change as the `cbro-features` skill says.
+- For a bug, show the same case failing before the fix and passing after.
 - For performance work, measure before editing and repeat with the same workload and conditions. Report both results, what users experience, resource use and regressions. With usage counts, estimate recurring savings net of slowdowns. Give the period and assumptions. Count overlapping savings once. Keep machine time separate from user wait.
+- Fix what you broke and repeat the affected checks and demo. Never weaken or delete a check to make it pass.
 - A claim counts only if a run shows it. Mark the rest "not verified" and say why.
-- Never weaken or delete a check to make it pass.
 
 ## 7. Review
 
@@ -64,18 +64,18 @@ For normal and big tasks.
 - Start a fresh agent. Give it the goal and the diff. Do not give it your reasoning or your conclusion.
 - Its job is to break the change. Each finding needs proof: a command, a test or an input that shows the wrong result.
 - List a finding without proof as "unproven". Do not act on it.
-- When the task adds or changes a screen, a fresh agent also opens it running and names what looks worst, as a demanding designer would. This is one round, and its proof is a screenshot. Fix what you agree with. List the rest in the handover, with each finding against a design the user approved.
+- For a new or changed screen, a fresh agent also opens the running app and names what looks worst, as a demanding designer would. Use a screenshot for this one round of critique. Fix what you agree with. List the rest in the handover, with each finding against a design the user approved.
 - Fix what is proven, then repeat step 6 for what the fix changed.
 - Then do the full run.
 - If you cannot start another agent, reread the diff yourself and say the review was not independent.
 
 ## 8. Hand over
 
-Say "built", never "done". Report in this order:
+Say "built" only for what you proved. Never say "done". Report in this order:
 
 1. What changed, in the user's terms.
-2. The proof and the demo.
-3. What is not verified.
+2. What you ran and expected. Show the relevant output and the demo from core rule 9.
+3. What failed or is "not verified", and why.
 4. Decisions you made alone.
 5. What is left.
 6. A `Decisions:` line. Give each decision of this task one state: `recorded` with the link, `below the bar`, or `not recorded` with the reason. Write `Decisions: none` when there were none. Never leave the line out.

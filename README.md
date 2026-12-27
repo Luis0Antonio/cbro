@@ -10,6 +10,19 @@ After the install there is nothing to start. Every session of the three agents r
 
 To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/skill:cbro` in pi.
 
+## How agents prove a change works
+
+Each agent runs the relevant checks and tries its change as a user would. For example, after changing how a note is saved, the agent saves a note, reopens it and checks the contents. When several agents build parts of a change, the coordinator also tests the parts together.
+
+The handover shows what the agent ran, what it expected and what happened. Anything the agent could not check is marked "not verified".
+
+### Video demos
+
+The `cbro-demo-video` skill chooses the format by audience. The agent verifies the result in the running app and leaves the video for you to review.
+
+- **For you.** A visible UI change gets a short, silent clip. The app fills the frame, including on a phone. The agent cuts idle time and keeps the actions at a calm pace. If it cannot record, it explains why and shares screenshots when possible.
+- **For clients or stakeholders.** You choose the language and voice provider before the agent makes a sample. If that provider is unavailable, the agent asks you to choose again. It times each scene to the narration and delivers the MP4 to you.
+
 ## What is in this repo
 
 | File | What it is | When the agent reads it |
@@ -20,7 +33,9 @@ To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/s
 | `skills/cbro-big-feature/SKILL.md` | The path of a big task, in eight steps: sort the input, grill, design the screens, plan, build with one agent per job, prove, hand over and clean up | When a task is big or starts from raw input |
 | `skills/cbro-meeting/SKILL.md` | The planning of work that starts from a meeting, in six steps: read the meeting, pick the topic, split it into tasks, ask what matters once, file one issue per task and hand the tasks to the build | When a task starts from a meeting |
 | `skills/cbro-long-task/SKILL.md` | The path of a long task, in six steps: read the whole list, ask only what matters, record the run, build one item at a time, do not stop while an item can be built, and hand over | When a task gives a list of planned items, such as a whole project in the issue tracker |
-| `skills/cbro-code/SKILL.md` | The rules for code: the least code, the plainest form, no comments | Before it writes code |
+| `skills/cbro-code/SKILL.md` | How to keep code small, test its behaviour and write it without comments | Before it writes code |
+| `skills/cbro-demo-video/SKILL.md` | How to record a full-screen clip for you or a narrated walkthrough for others | For a visible UI change or a video demo request |
+| `skills/cbro-demo-video/references/external.md` | How to script, narrate and time a walkthrough | Only for an external audience |
 | `skills/cbro-features/SKILL.md` | How to write a project's feature map: launch, check, drive and clean up the app, and one file per feature with the steps that prove it | When a project has no `.cbro/features/README.md` |
 | `skills/cbro-features/references/` | Example feature files and the conventions of their index | While it writes a feature map |
 | `skills/cbro-features-upkeep/SKILL.md` | How to check a feature map against the app and ship the proven corrections | When the map no longer matches the app |

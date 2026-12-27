@@ -16,10 +16,14 @@ Compare the correct ways to solve the task by the new things each one adds: file
 - Search before you write. Use what exists, in this order: the language's standard library, a dependency the project already has, code already in the repo.
 - Add a dependency only with the user's yes.
 - Never write the same block twice. On its second use, move the block into one shared function and call it from both places.
-- Create no file the task did not ask for, such as a summary, a README or an example.
+- Create no file the task did not ask for, such as a summary, a README or an example. The tests the change needs are an exception.
 - Check input where it enters the program: user input, files, the network, other services. Write no check for a state the code itself rules out. Write no fallback and no compatibility code the task did not ask for. Let every other error stop the program.
 
-This skill does not say which tests to write, apart from the test for a workaround under "No comments".
+## Tests
+
+For each behaviour you change, find the test that would catch a wrong result. If none does, add or extend a test with the project's tools. Assert what a user or caller can observe. For a bug, run the same case before and after the fix and show it fail, then pass.
+
+If you cannot automate the check, run it by hand. Give the steps, expected result and actual result.
 
 ## Plain form
 

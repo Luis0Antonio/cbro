@@ -1,5 +1,9 @@
 # Third-party text
 
+## The `cbro-demo-video` skill
+
+The user supplied the `demo-video` skill in `SKILL (1).md` and asked to use it for external walkthroughs. The external guide adapts its narration, timing, recording and delivery workflow. It describes the method without the original project examples or tool scripts. The agent checks the live app and timing data and leaves the video for the user to review. The short validation clips follow the user's separate instructions.
+
 ## Writing rules in `core.md`
 
 The rules in the "Write" section of `core.md`, from "No trailing -ing phrases" to the end, come from the `unslop` skill of pstack by Lauren Tan.
@@ -17,7 +21,7 @@ The rules in the "Write" section of `core.md`, from "No trailing -ing phrases" t
 - Changes to both skills: the text is rewritten with the writing rules of `core.md`, without em dashes. Tool names such as browser test frameworks are replaced with generic words, because rule 7 of `AGENTS.md` bars product names. The `disable-model-invocation` line is removed, so the agent can load them by itself. The map lives in `.cbro/features/` and the proof in `.cbro/artifacts/`, in place of `.cursor/skills/verify-<app>/`. No project skill is generated: the Launch, Doctor, Drive, Evidence, Cleanup and Helpers sections go in `.cbro/features/README.md`, next to the feature index.
 - Changes to `cbro-features`: a repo with nothing a user runs gets a one-sentence README, so the map is not created again. The map runs only on local, disposable data. A checkout that does not start is reported in the README, not fixed. Questions come in one round. The skill hands back to the `cbro` skill, and in a big task the map gets its own branch.
 - Changes to `cbro-features-upkeep`: the steps are numbered from 1, not 0. With one map path there is no choice among candidates. The label "verified-unreachable" is "unreachable". Without subagents, the agent reads the source itself and says so. The pull request follows the project's rules for branches and commits.
-- Changes to the example map: proof paths start with `.cbro/artifacts/`.
+- The example map uses proof paths under `.cbro/artifacts/` and shows how to record a UI demo.
 
 pstack is under the MIT License:
 

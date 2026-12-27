@@ -62,6 +62,14 @@ for dir in skills/*/; do
   else
     bad "$file needs a one-line description of 1 to $description_limit characters, it has $n"
   fi
+
+  while IFS= read -r reference; do
+    if [ -e "$dir$reference" ]; then
+      ok "$file links to $reference, and it exists"
+    else
+      bad "$file links to missing $reference"
+    fi
+  done < <(grep -oE '\]\(references/[^)#]+' "$file" | cut -c3-)
 done
 
 while read -r name; do
@@ -72,7 +80,7 @@ while read -r name; do
   fi
 done < <(grep -ohiE 'the [^a-z ][^ ]*[^a-z ] skill' core.md skills/*/SKILL.md | awk '{ print substr($2, 2, length($2) - 2) }' | sort -u)
 
-for file in skills/*/SKILL.md; do
+for file in core.md skills/*/SKILL.md; do
   # shellcheck disable=SC2016
   while read -r number name; do
     target="$file"

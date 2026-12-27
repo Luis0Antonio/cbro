@@ -69,8 +69,8 @@ You coordinate. You write no code, even when the plan has one job.
   - the files to read first
   - its steps from the plan and the whole contract, as text
   - the project's rules from its `AGENTS.md`, and these three: never deploy, never change a production setting, stop only a server it started
-  - the first two points of step 6 of `cbro` and any performance rule, as text. The coordinator does the full run after review
-  - what to return: the proof that step 6 of `cbro` asks for, its open questions, and each server it started
+  - core rules 8 and 9 and step 6 of `cbro` as text. The job runs focused checks and tries its own change. Only the coordinator does the full run after review
+  - a request for the steps, expected results, actual output, demo, what it could not verify and why, open questions and each server it started
 - A job never asks the user. It returns its questions to you. Ask the user once, with the questions of all jobs in one round. The jobs that need no answer go on.
 - Give the user the updates that step 5 of `cbro` asks for.
 - Only you change the contract. When you do, tell every job.
@@ -81,10 +81,10 @@ If you cannot start another agent, build the jobs yourself, one at a time, each 
 ## 6. Prove and review
 
 - For jobs that must ship together, combine their branches in a separate worktree per repo before acceptance. Prove each job on that group. Record the tested revisions and any failures seen separately.
-- Accept each job only with a run of its changed behaviour as in step 6 of `cbro`. For a screen, show a screenshot or recording of the running app.
+- Accept each job only when a run proves its changed behaviour as in step 6 of `cbro`.
 - Review each job as step 7 of `cbro` says, without its full run, before the user sees it. A proven finding goes back to the job that owns the file.
 - With multiple groups, combine them in separate worktrees per repo as soon as you accept all jobs. Run them together during review. Send failures to the file owner. Leave the user's checkout alone.
-- Bring fixes together. Repeat affected proof on each final group and run the jobs together again if a fix changed one. When no fix is left, run all checks once, prove what counts as finished and record the demo. Send failures back to the owner and repeat.
+- Bring fixes together. Repeat affected proof on each final group and run the jobs together again if a fix changed one. When no fix is left, run all checks once, prove the agreed outcomes and use that run for the demo under core rule 9. Send failures back to the owner and repeat.
 
 ## 7. Hand over
 
