@@ -1,5 +1,9 @@
 # Third-party text
 
+## The `cbro-demo-video` skill
+
+The user supplied the `demo-video` skill in `SKILL (1).md` and asked to use it for external walkthroughs. The external guide adapts its narration, timing, recording and delivery workflow. It describes the method without the original project examples or tool scripts. The agent checks the live app and timing data and leaves the video for the user to review. The short validation clips follow the user's separate instructions.
+
 ## Writing rules in `core.md`
 
 The rules in the "Write" section of `core.md`, from "No trailing -ing phrases" to the end, come from the `unslop` skill of pstack by Lauren Tan.

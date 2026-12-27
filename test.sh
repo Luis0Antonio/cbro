@@ -62,6 +62,14 @@ for dir in skills/*/; do
   else
     bad "$file needs a one-line description of 1 to $description_limit characters, it has $n"
   fi
+
+  while IFS= read -r reference; do
+    if [ -e "$dir$reference" ]; then
+      ok "$file links to $reference, and it exists"
+    else
+      bad "$file links to missing $reference"
+    fi
+  done < <(grep -oE '\]\(references/[^)#]+' "$file" | cut -c3-)
 done
 
 while read -r name; do
