@@ -18,7 +18,7 @@ Answer these from the code. Ask the user only what you cannot see, in one round.
 - Entry. What does a user touch: a web UI, a CLI or TUI, a desktop app, an API, a mobile app or a library? A repo can have several. Pick the main one and note the rest.
 - Run. How does the app start locally? Prefer the repo's own dev command from its package scripts, Makefile or README. Note ports, environment variables, seed data and sign-in.
 - Drive. How can an agent use it from a script? Look for the repo's own harnesses first: browser test specs, expect scripts, terminal helpers, endpoints a script can call, a debug port. Only then pick a generic recipe: a browser driven over its debugging protocol for a web or desktop app, a terminal multiplexer or a pseudo-terminal for a command-line or terminal app, plain HTTP for a service.
-- Observe. Which proof can you capture: screenshots, terminal transcripts, response bodies, logs, exit codes, database state?
+- Observe. Can you record the running UI? Which screenshots, terminal transcripts, response bodies, logs, exit codes or stored values show the result?
 - Isolate. Can two instances run side by side, each with its own ports, data folder and profile? If not, the map says so. Refusing to drive a shared instance twice is better than breaking the user's session.
 
 If the repo has nothing a user runs, such as a set of rules or documents, write only `.cbro/features/README.md` with one sentence that says so, and go to step 5. The map then exists, and no later task tries to create it again.
@@ -33,6 +33,7 @@ If the checkout does not build or start as it is, write in the Launch section ex
 - Doctor. One read-only check that says whether this instance is worth driving: the process is up, the build is the right one, the port belongs to this run and the sign-in works. An agent runs it first, and again whenever something looks wrong.
 - Drive. The harness recipe, with real selectors and commands from this repo. Prefer stable handles, such as ARIA labels, data attributes, prompt strings and route paths, over coordinates and tab order.
 - Evidence. What to capture for a proof, and its path in `.cbro/artifacts/`. Drive the real user path, never internal setters or test-only endpoints. Capture the action and the state after it, not only the last screen. Check side effects, such as files written, rows inserted or messages sent, next to what is visible. Use mocks only where a production boundary already isolates the outside system. When the safe path is a dry run or a test mode, watch the files, the network and the git refs to see what it skips. Some dry runs still use the network or open a browser.
+  - For a UI, give the steps to record a short video for visual changes. Start before the action and stop once the result is visible. Play it back to check that it shows both. If recording is unavailable, give the reason and the steps to capture screenshots instead.
 - Cleanup. How to stop what the run started. Stop only what you started, never a process by its name. Cleanup removes instances and scratch data, never proof.
 - Helpers. Each script the map ships sits in `.cbro/features/`, is executable and has its command in the README. A helper the reader must work out from its code is not a helper.
 - Features. The index, with one line per feature file.

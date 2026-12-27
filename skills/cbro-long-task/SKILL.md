@@ -47,11 +47,11 @@ A long run lasts longer than the context of one session. The next session must f
 You coordinate. You write no code.
 
 - Take the first pending item in build order.
-- Start a fresh agent for it, in its own worktree on its own branch, with a brief as step 5 of `cbro-big-feature` says. In that brief the list is the approved plan, and the steps are the item's text and the answers that touch it. The agent also returns the item's demo, or the reason it has none.
+- Start a fresh agent for it, in its own worktree on its own branch, with a brief as step 5 of `cbro-big-feature` says. In that brief the list is the approved plan, and the steps are the item's text and the answers that touch it.
 - Base an item on unmerged work only when it needs that work. Name the dependency in the pull request. Keep independent changes on separate branches even when they edit the same file.
 - If the group is incomplete, record partial results, mark the item awaiting joint proof and take the next pending item. Build the remaining items without waiting for acceptance.
 - Once the group is built, combine its branches in a separate worktree per repo. For an independent item, use its own branch. Prove each item on the group as in step 6 of `cbro` before accepting it. Review each as in step 7 of `cbro`, without a full run per item. Send proven findings back to their authors. Bring fixes together, repeat affected proof and run the full checks once on the final group.
-- Follow the pull request rule in step 7 of `cbro-big-feature`. Include each item's demo and record its actual pull request on its row.
+- Capture any missing or outdated demo on the final group. Follow the pull request rule in step 7 of `cbro-big-feature`. Include each item's demo and record its actual pull request on its row.
 - Then take the next item. Do not wait for the merge.
 
 If you cannot start another agent, build each item yourself on its own branch, and say in the handover that the review was not independent.

@@ -72,7 +72,7 @@ while read -r name; do
   fi
 done < <(grep -ohiE 'the [^a-z ][^ ]*[^a-z ] skill' core.md skills/*/SKILL.md | awk '{ print substr($2, 2, length($2) - 2) }' | sort -u)
 
-for file in skills/*/SKILL.md; do
+for file in core.md skills/*/SKILL.md; do
   # shellcheck disable=SC2016
   while read -r number name; do
     target="$file"
