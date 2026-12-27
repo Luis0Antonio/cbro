@@ -21,7 +21,7 @@ The handover shows what the agent ran, what it expected and what happened. Anyth
 The `cbro-demo-video` skill chooses the format by audience. The agent verifies the result in the running app and leaves the video for you to review.
 
 - **For you.** A visible UI change gets a short, silent clip. The app fills the frame, including on a phone. The agent cuts idle time and keeps the actions at a calm pace. If it cannot record, it explains why and shares screenshots when possible.
-- **For clients or stakeholders.** Ask for a walkthrough for that audience. The agent asks for the language and times each scene to its narration. It delivers the MP4 to you.
+- **For clients or stakeholders.** You choose the language and voice provider before the agent makes a sample. If that provider is unavailable, the agent asks you to choose again. It times each scene to the narration and delivers the MP4 to you.
 
 ## What is in this repo
 

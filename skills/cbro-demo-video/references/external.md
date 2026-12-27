@@ -2,11 +2,16 @@
 
 Produce one narrated MP4. The voice sets the length of each scene. At every moment the viewer sees a useful action or hears an explanation of what is on screen. A still screen works while the voice explains it.
 
-## Language and voice
+## Language and voice provider
 
-Ask which language to use for each new walkthrough, even if the app suggests one. Use the question tool with the likely choice first. Use the answer for the narration, browser locale, labels, voice and subtitles.
+Ask the following questions in one round with the question tool. Skip any question the user already answered for this walkthrough.
 
-Prefer the speech service that uses `FISH_API_KEY`. Check for an existing key without printing it. If it is missing, ask once through a secret prompt for an optional key delivered as a file. Never ask for a key in chat or store it in the project or memory. If no secret prompt is available, use the fallback below. These are the only setup questions.
+1. "Which language should the walkthrough use?" Put the likely language first. Use the answer for the narration, browser locale, labels, voice and subtitles.
+2. "Which voice provider should narrate the walkthrough?" Offer the services for `ELEVENLABS_API_KEY` and `FISH_API_KEY` by name, in that order, then "This machine (local speech)". Show all three choices even when no keys are set. Keep variable names out of the question.
+
+Wait for the user's choice before checking credentials or generating a sample. For "This machine", use an installed voice without asking for a key or sending text to a service. For a hosted voice, use only the selected provider's connection or key. If needed, request the key through a secret prompt with file delivery. Never print a key, ask for it in chat or store it in the project or memory.
+
+On a temporary service error, retry once with the same provider after a minute. If the provider is unavailable or lacks a voice in the chosen language, explain why and ask the user to choose again. Never switch providers automatically.
 
 ## Prepare the scene
 
@@ -19,8 +24,8 @@ Prefer the speech service that uses `FISH_API_KEY`. Check for an existing key wi
 
 1. Order the scenes by the viewer's task, one role at a time. Aim for two to four minutes unless the user requested another length. Give each scene an ID and write its text in `narration.json` before scripting the actions.
 2. Use one idea on one screen per scene. In one or two spoken sentences, explain what happens and why it matters. Describe only what the app does. Write abbreviations as they sound in the chosen language. Plan for 6 to 13 seconds per scene at roughly 15 characters per second.
-3. List available voices for that language and choose a clear, generic explainer voice. Avoid imitations of real people or characters. Generate the first scene and share the sample with the user while continuing. Save each clip as `audio/<id>.mp3`. Measure each clip and write its duration in seconds by ID in `durations.json`. Regenerate only changed lines.
-4. If the preferred service reports a model or account error, check the model available to that account and retry once after a minute. If the user declines, no key is available or the retry fails, use an authorized or local speech engine. If none is available, show the narration as subtitles. Allow 0.07 seconds per character with a minimum of 2.5 seconds per scene. Tell the user which fallback you used.
+3. List the chosen provider's voices in that language. Choose a clear, generic explainer voice and use it throughout. Avoid imitations of real people or characters. Generate the first scene and share the sample with the user while continuing. Save each clip as `audio/<id>.mp3`. Measure each clip and write its duration in seconds by ID in `durations.json`. Regenerate only changed lines.
+4. Use subtitles in place of speech only if the user requests them. Allow 0.07 seconds per character with a minimum of 2.5 seconds per scene.
 
 ## Rehearse without recording
 
@@ -40,4 +45,4 @@ Use the timing log to catch gaps or overlaps during capture. Keep speech starts 
 
 Export at the captured size as a web-playable MP4, using H.264 at 30 frames per second and AAC at 48 kHz for speech. Aim for integrated loudness of -16 LUFS and true peaks below -1 dB. Keep narration audible through the final word.
 
-Give the user the MP4 first. Include its duration, language, voice or subtitle fallback, simulated screens, unverified claims and any changes to the demo data.
+Give the user the MP4 first. Include its duration, language, provider and voice or requested subtitles, simulated screens, unverified claims and any changes to the demo data.

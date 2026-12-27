@@ -27,7 +27,7 @@ For example, start with an edited note, move to Save and click. Show the confirm
 
 ## For clients, stakeholders and other viewers
 
-Follow [the external walkthrough](references/external.md) before recording. Choose the language with the user, prepare one narration clip per scene and time the actions to the voice. This version explains the viewer's task and why the result matters. When several jobs contribute to one walkthrough, the coordinator asks the setup questions once and records the combined build.
+Follow [the external walkthrough](references/external.md). Ask the user to choose the language and voice provider before generating any audio. Use that provider for the sample and every scene. Time the actions to the voice. When several jobs contribute to one walkthrough, the coordinator asks once and records the combined build.
 
 ## Deliver
 
