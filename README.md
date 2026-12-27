@@ -14,7 +14,7 @@ To force a skill, type its name: `/cbro` in Claude Code, `$cbro` in Codex or `/s
 
 Each agent runs the relevant checks and tries its change as a user would. For example, after changing how a note is saved, the agent saves a note, reopens it and checks the contents. When several agents build parts of a change, the coordinator also tests the parts together.
 
-The handover shows what the agent ran, what it expected and what happened. For visible UI changes, it includes a short video of the action and result in the running app. If recording is unavailable, the agent explains why and shares screenshots when possible. Anything the agent could not check is marked "not verified".
+The handover shows what the agent ran, what it expected and what happened. For visible UI changes, the agent checks the result in the running app and shares a short video of the interaction for you to review. If recording is unavailable, the agent explains why and shares screenshots when possible. Anything the agent could not check is marked "not verified".
 
 ## What is in this repo
 

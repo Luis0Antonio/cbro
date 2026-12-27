@@ -24,7 +24,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 
 - Capture the user action and the resulting state, not only the final screen.
 - UI proof includes an ARIA snapshot and a screenshot with the app identity visible.
-- For a visible UI change, record the interaction. Watch the clip or inspect frames from before, during and after the action. Check that the result is visible. If recording fails, explain why and show screenshots of those steps.
+- For a visible UI change, check the result in the running app and record the interaction for the user. If recording fails, explain why and show screenshots of those steps.
 - CLI proof includes the command, stdout, stderr, and exit code.
 - Mutation proof includes a read-only second view of the stored value.
 - Record the feature ID and entry point used with every artifact.
