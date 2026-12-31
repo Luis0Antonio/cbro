@@ -6,7 +6,7 @@ Produce one narrated MP4. The voice sets the length of each scene. At every mome
 
 Ask the following questions in one round with the question tool. Skip any question the user already answered for this walkthrough.
 
-1. "Which language should the walkthrough use?" Put the likely language first. Use the answer for the narration, browser locale, labels, voice and subtitles.
+1. "Which language should the walkthrough use?" Put the `Demo language:` of the project's `AGENTS.md` first, or the likely language when that line is missing. The answer covers this walkthrough only and does not change the line. Use the answer for the narration, browser locale, labels, voice and subtitles.
 2. "Which voice provider should narrate the walkthrough?" Offer the services for `ELEVENLABS_API_KEY` and `FISH_API_KEY` by name, in that order, then "This machine (local speech)". Show all three choices even when no keys are set. Keep variable names out of the question.
 
 Wait for the user's choice before checking credentials or generating a sample. For "This machine", use an installed voice without asking for a key or sending text to a service. For a hosted voice, use only the selected provider's connection or key. If needed, request the key through a secret prompt with file delivery. Never print a key, ask for it in chat or store it in the project or memory.
